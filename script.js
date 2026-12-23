@@ -12,10 +12,6 @@ const timeLabel = document.getElementById("time-label");
 
 const toggleSnowBtn = document.getElementById("toggle-snow");
 
-const salutationEl = document.getElementById("editable-salutation");
-const bodyEl = document.getElementById("editable-body");
-const signatureEl = document.getElementById("editable-signature");
-
 /* REVELADO AL HACER SCROLL */
 const observer = new IntersectionObserver(
   (entries) => {
@@ -28,86 +24,70 @@ const observer = new IntersectionObserver(
 document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
 /* AUDIO */
-let audioCtx = null;
+const audio = new Audio("./I_Love_You_So.mp3");
+audio.preload = "metadata";
+audio.loop = true;
+audio.volume = 0.45;
+
 let isPlaying = false;
-let melodyTimer = null;
-let progressTimer = null;
-let elapsed = 0;
-const DURATION = 60;
-
-const notes = [
-  { freq: 659.25, dur: 0.35 }, { freq: 659.25, dur: 0.35 }, { freq: 659.25, dur: 0.7 },
-  { freq: 659.25, dur: 0.35 }, { freq: 659.25, dur: 0.35 }, { freq: 659.25, dur: 0.7 },
-  { freq: 659.25, dur: 0.35 }, { freq: 783.99, dur: 0.35 }, { freq: 523.25, dur: 0.45 },
-  { freq: 587.33, dur: 0.25 }, { freq: 659.25, dur: 0.9 }
-];
-let noteIdx = 0;
-
-function playNote(freq, dur) {
-  if (!audioCtx) return;
-  const osc = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
-  osc.type = "triangle";
-  osc.frequency.value = freq;
-  gain.gain.setValueAtTime(0.055, audioCtx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-  osc.connect(gain);
-  gain.connect(audioCtx.destination);
-  osc.start();
-  osc.stop(audioCtx.currentTime + dur);
-}
-
-function runMelody() {
-  if (!isPlaying) return;
-  const n = notes[noteIdx % notes.length];
-  playNote(n.freq, n.dur);
-  noteIdx++;
-  melodyTimer = setTimeout(runMelody, n.dur * 1000);
-}
+let resumeWhenVisible = false;
 
 function syncProgress() {
-  const sec = elapsed % DURATION;
-  const pct = (sec / DURATION) * 100;
-  timeLabel.textContent = `0:${String(sec).padStart(2, "0")}`;
+  const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
+  const sec = audio.currentTime;
+  const pct = duration > 0 ? (sec / duration) * 100 : 0;
+  const minutes = Math.floor(sec / 60);
+  const seconds = Math.floor(sec % 60);
+  timeLabel.textContent = `${minutes}:${String(seconds).padStart(2, "0")}`;
   progressFill.style.width = `${pct}%`;
   progressThumb.style.left = `${pct}%`;
-  progressTrack.setAttribute("aria-valuenow", String(sec));
+  progressTrack.setAttribute("aria-valuemax", String(Math.floor(duration)));
+  progressTrack.setAttribute("aria-valuenow", String(Math.floor(sec)));
 }
 
-function startMusic() {
+async function startMusic() {
   if (isPlaying) return;
   isPlaying = true;
   playBtn.setAttribute("aria-pressed", "true");
   musicPlayer.classList.add("is-playing");
   playIcon.textContent = "❚❚";
 
-  if (!audioCtx) {
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    audioCtx = new Ctx();
+  try {
+    await audio.play();
+  } catch (error) {
+    console.error("No se pudo reproducir I_Love_You_So.mp3.", error);
+    stopMusic();
   }
-  if (audioCtx.state === "suspended") audioCtx.resume();
-  runMelody();
-  progressTimer = setInterval(() => {
-    elapsed++;
-    syncProgress();
-  }, 1000);
 }
 
 function stopMusic() {
   isPlaying = false;
+  audio.pause();
   playBtn.setAttribute("aria-pressed", "false");
   musicPlayer.classList.remove("is-playing");
   playIcon.textContent = "▶";
-  clearTimeout(melodyTimer);
-  clearInterval(progressTimer);
 }
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    resumeWhenVisible = isPlaying;
+    if (isPlaying) stopMusic();
+  } else if (resumeWhenVisible) {
+    resumeWhenVisible = false;
+    startMusic();
+  }
+});
+
+audio.addEventListener("loadedmetadata", syncProgress);
+audio.addEventListener("timeupdate", syncProgress);
 
 playBtn.addEventListener("click", () => (isPlaying ? stopMusic() : startMusic()));
 
 progressTrack.addEventListener("click", (e) => {
+  if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
   const rect = progressTrack.getBoundingClientRect();
   const ratio = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1);
-  elapsed = Math.round(ratio * DURATION);
+  audio.currentTime = ratio * audio.duration;
   syncProgress();
 });
 
@@ -127,18 +107,6 @@ splash.addEventListener("keydown", (e) => {
     openCard();
   }
 });
-
-/* EDICIÓN */
-function loadLetter() {
-  const saved = localStorage.getItem("christmas_letter_data");
-  if (!saved) return;
-  try {
-    const d = JSON.parse(saved);
-    if (d.salutation) salutationEl.textContent = d.salutation;
-    if (d.body) bodyEl.innerHTML = d.body;
-    if (d.signature) signatureEl.textContent = d.signature;
-  } catch (_) {}
-}
 
 /* NIEVE CON PROFUNDIDAD */
 const canvas = document.getElementById("snow-canvas");
@@ -199,5 +167,4 @@ window.addEventListener("resize", () => {
 
 resizeSnow();
 makeFlakes();
-loadLetter();
 tickSnow();

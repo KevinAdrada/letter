@@ -1,308 +1,640 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Feliz Navidad — Carta</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Feliz Navidad — Carta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap"
+      rel="stylesheet"
+    />
 
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body class="locked">
-  <!-- PANTALLA INICIAL -->
-  <div class="splash" id="splash" role="button" tabindex="0" aria-label="Toca para abrir tu carta">
-    <div class="splash-inner">
-      <svg class="splash-bow-svg" viewBox="0 0 320 220" aria-hidden="true">
-        <defs>
-          <linearGradient id="envelopePaper" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#fffdf3" />
-            <stop offset="100%" stop-color="#e9ddc3" />
-          </linearGradient>
-          <linearGradient id="envelopeSeal" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#d94348" />
-            <stop offset="100%" stop-color="#8f161b" />
-          </linearGradient>
-          <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
-            <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#08180e" flood-opacity="0.45" />
-          </filter>
-        </defs>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="locked">
+    <!-- PANTALLA INICIAL -->
+    <div
+      class="splash"
+      id="splash"
+      role="button"
+      tabindex="0"
+      aria-label="Toca para abrir tu carta"
+    >
+      <div class="splash-inner">
+        <svg class="splash-bow-svg" viewBox="0 0 320 220" aria-hidden="true">
+          <defs>
+            <linearGradient
+              id="envelopePaper"
+              x1="0%"
+              y1="0%"
+              x2="100%"
+              y2="100%"
+            >
+              <stop offset="0%" stop-color="#fffdf3" />
+              <stop offset="100%" stop-color="#e9ddc3" />
+            </linearGradient>
+            <linearGradient
+              id="envelopeSeal"
+              x1="0%"
+              y1="0%"
+              x2="100%"
+              y2="100%"
+            >
+              <stop offset="0%" stop-color="#d94348" />
+              <stop offset="100%" stop-color="#8f161b" />
+            </linearGradient>
+            <filter
+              id="softShadow"
+              x="-20%"
+              y="-20%"
+              width="140%"
+              height="140%"
+            >
+              <feDropShadow
+                dx="0"
+                dy="10"
+                stdDeviation="8"
+                flood-color="#08180e"
+                flood-opacity="0.45"
+              />
+            </filter>
+          </defs>
 
-        <g filter="url(#softShadow)">
-          <ellipse cx="160" cy="187" rx="104" ry="13" fill="#07170d" opacity="0.35" />
+          <g filter="url(#softShadow)">
+            <ellipse
+              cx="160"
+              cy="187"
+              rx="104"
+              ry="13"
+              fill="#07170d"
+              opacity="0.35"
+            />
 
-          <!-- Sobre cerrado -->
-          <rect x="54" y="62" width="212" height="116" rx="10" fill="url(#envelopePaper)" stroke="#c7b58e" stroke-width="3" />
-          <path d="M57,67 L160,137 L263,67" fill="none" stroke="#bca77d" stroke-width="3" stroke-linejoin="round" />
-          <path d="M57,173 L160,126 L263,173 Q261,176 254,176 L66,176 Q60,176 57,173 Z" fill="#f3ead6" />
+            <!-- Sobre cerrado -->
+            <rect
+              x="54"
+              y="62"
+              width="212"
+              height="116"
+              rx="10"
+              fill="url(#envelopePaper)"
+              stroke="#c7b58e"
+              stroke-width="3"
+            />
+            <path
+              d="M57,67 L160,137 L263,67"
+              fill="none"
+              stroke="#bca77d"
+              stroke-width="3"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M57,173 L160,126 L263,173 Q261,176 254,176 L66,176 Q60,176 57,173 Z"
+              fill="#f3ead6"
+            />
 
-          <!-- Sello central -->
-          <circle cx="160" cy="139" r="15" fill="url(#envelopeSeal)" stroke="#781117" stroke-width="2.5" />
-          <circle cx="160" cy="139" r="9" fill="none" stroke="#f4d28a" stroke-width="1.5" />
-        </g>
-      </svg>
-      <p class="splash-text">Toca para abrir tu carta</p>
+            <!-- Sello central -->
+            <circle
+              cx="160"
+              cy="139"
+              r="15"
+              fill="url(#envelopeSeal)"
+              stroke="#781117"
+              stroke-width="2.5"
+            />
+            <circle
+              cx="160"
+              cy="139"
+              r="9"
+              fill="none"
+              stroke="#f4d28a"
+              stroke-width="1.5"
+            />
+          </g>
+        </svg>
+        <p class="splash-text">Toca para abrir tu carta</p>
+      </div>
     </div>
-  </div>
 
-  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+    <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
-  <main class="page is-hidden" id="page">
-    <!-- PORTADA + REPRODUCTOR -->
-    <header class="hero reveal">
-            <div class="hangings" aria-hidden="true">
-        <!-- Regalo colgante -->
-        <div class="hanger">
-          <span class="cord"></span>
-          <svg class="svg-gift" viewBox="0 0 76 74">
+    <main class="page is-hidden" id="page">
+      <!-- PORTADA + REPRODUCTOR -->
+      <header class="hero reveal">
+        <div class="hangings" aria-hidden="true">
+          <!-- Regalo colgante -->
+          <div class="hanger">
+            <span class="cord"></span>
+            <svg class="svg-gift" viewBox="0 0 76 74">
+              <defs>
+                <linearGradient
+                  id="giftRed"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
+                  <stop offset="0%" stop-color="#e3343b" />
+                  <stop offset="100%" stop-color="#8b1218" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M38,24 C26,10 12,16 18,26 C22,32 32,29 38,26 Z"
+                fill="#f2d59b"
+              />
+              <path
+                d="M38,24 C50,10 64,16 58,26 C54,32 44,29 38,26 Z"
+                fill="#e0bc79"
+              />
+              <rect
+                x="8"
+                y="24"
+                width="60"
+                height="12"
+                rx="4"
+                fill="url(#giftRed)"
+              />
+              <rect
+                x="13"
+                y="34"
+                width="50"
+                height="36"
+                rx="5"
+                fill="url(#giftRed)"
+              />
+              <rect x="33" y="24" width="10" height="46" fill="#f7e6c4" />
+              <rect x="8" y="27" width="60" height="7" fill="#f7e6c4" />
+            </svg>
+          </div>
+
+          <!-- Estrella colgante -->
+          <div class="hanger delay-1">
+            <span class="cord"></span>
+            <svg class="svg-star" viewBox="0 0 64 64">
+              <path
+                d="M32,4 L39,22 L59,24 L44,37 L49,57 L32,46 L15,57 L20,37 L5,24 L25,22 Z"
+                fill="#f4c442"
+                stroke="#c88d14"
+                stroke-width="2"
+              />
+              <circle cx="32" cy="31" r="4" fill="#fff4bd" opacity="0.7" />
+            </svg>
+          </div>
+
+          <!-- Árbol colgante -->
+          <div class="hanger delay-2">
+            <span class="cord"></span>
+            <svg class="svg-tree-hang" viewBox="0 0 68 78">
+              <polygon points="34,6 12,38 56,38" fill="#2f7443" />
+              <polygon points="34,20 9,54 59,54" fill="#255f36" />
+              <polygon points="34,34 6,66 62,66" fill="#1d4d2c" />
+              <rect
+                x="28"
+                y="66"
+                width="12"
+                height="10"
+                rx="2"
+                fill="#6d4327"
+              />
+              <circle cx="24" cy="48" r="3" fill="#e63946" />
+              <circle cx="43" cy="56" r="3" fill="#f7d060" />
+              <circle cx="32" cy="28" r="2.5" fill="#fff3b0" />
+            </svg>
+          </div>
+
+          <!-- Estrella colgante -->
+          <div class="hanger delay-1">
+            <span class="cord"></span>
+            <svg class="svg-star" viewBox="0 0 64 64">
+              <path
+                d="M32,4 L39,22 L59,24 L44,37 L49,57 L32,46 L15,57 L20,37 L5,24 L25,22 Z"
+                fill="#f4c442"
+                stroke="#c88d14"
+                stroke-width="2"
+              />
+              <circle cx="32" cy="31" r="4" fill="#fff4bd" opacity="0.7" />
+            </svg>
+          </div>
+
+          <!-- Regalo colgante -->
+          <div class="hanger">
+            <span class="cord"></span>
+            <svg class="svg-gift" viewBox="0 0 76 74">
+              <path
+                d="M38,24 C26,10 12,16 18,26 C22,32 32,29 38,26 Z"
+                fill="#f2d59b"
+              />
+              <path
+                d="M38,24 C50,10 64,16 58,26 C54,32 44,29 38,26 Z"
+                fill="#e0bc79"
+              />
+              <rect
+                x="8"
+                y="24"
+                width="60"
+                height="12"
+                rx="4"
+                fill="url(#giftRed)"
+              />
+              <rect
+                x="13"
+                y="34"
+                width="50"
+                height="36"
+                rx="5"
+                fill="url(#giftRed)"
+              />
+              <rect x="33" y="24" width="10" height="46" fill="#f7e6c4" />
+              <rect x="8" y="27" width="60" height="7" fill="#f7e6c4" />
+            </svg>
+          </div>
+        </div>
+
+        <h1 class="intro-title">Feliz Navidad</h1>
+        <p class="intro-subtitle">Para ti, con cariño</p>
+
+        <div
+          class="music-player"
+          role="region"
+          aria-label="Reproductor de música de Navidad"
+        >
+          <button
+            class="play-btn"
+            id="play-btn"
+            type="button"
+            aria-label="Reproducir o pausar música"
+            aria-pressed="false"
+          >
+            <span id="play-icon">▶</span>
+          </button>
+
+          <div class="player-info">
+            <div class="track-title">I Love You So</div>
+            <div
+              class="progress-track"
+              id="progress-track"
+              role="slider"
+              tabindex="0"
+              aria-label="Progreso de la música"
+              aria-valuemin="0"
+              aria-valuemax="0"
+              aria-valuenow="0"
+            >
+              <div class="progress-fill" id="progress-fill"></div>
+              <span class="progress-thumb" id="progress-thumb"></span>
+            </div>
+          </div>
+
+          <div class="player-meta">
+            <span class="time-label" id="time-label">0:00</span>
+            <div class="equalizer" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="scene-strip" aria-hidden="true">
+          <!-- Pino lateral -->
+          <svg class="svg-pine" viewBox="0 0 96 116">
+            <polygon points="48,8 18,48 78,48" fill="#317846" />
+            <polygon points="48,28 12,72 84,72" fill="#266238" />
+            <polygon points="48,50 8,94 88,94" fill="#1d4f2d" />
+            <rect x="40" y="94" width="16" height="18" rx="3" fill="#6d4327" />
+            <circle cx="34" cy="64" r="4" fill="#d92b34" />
+            <circle cx="62" cy="78" r="4" fill="#f4c442" />
+            <circle cx="44" cy="40" r="3.5" fill="#fff2b2" />
+          </svg>
+
+          <span class="sparkle-star">✦</span>
+          <span class="sparkle-star s2">✦</span>
+
+          <!-- Muñeco de nieve ilustrado -->
+          <svg class="svg-snowman" viewBox="0 0 92 122">
+            <ellipse
+              cx="46"
+              cy="112"
+              rx="28"
+              ry="7"
+              fill="rgba(55,75,62,0.22)"
+            />
+            <circle
+              cx="46"
+              cy="86"
+              r="25"
+              fill="#fffdf8"
+              stroke="#d5dfe2"
+              stroke-width="2"
+            />
+            <circle
+              cx="46"
+              cy="50"
+              r="18"
+              fill="#fffdf8"
+              stroke="#d5dfe2"
+              stroke-width="2"
+            />
+            <!-- Bufanda roja -->
+            <path
+              d="M29,63 Q46,72 63,63 L65,73 Q46,81 27,73 Z"
+              fill="#c62229"
+            />
+            <path d="M55,70 L64,94 L53,96 L48,74 Z" fill="#a6181e" />
+            <!-- Ojos, nariz y sonrisa -->
+            <circle cx="40" cy="47" r="2.6" fill="#2b2623" />
+            <circle cx="52" cy="47" r="2.6" fill="#2b2623" />
+            <polygon points="46,49 58,53 46,56" fill="#eb7a28" />
+            <path
+              d="M40,57 Q46,61 52,57"
+              fill="none"
+              stroke="#2b2623"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <!-- Botones -->
+            <circle cx="46" cy="79" r="2.8" fill="#2b2623" />
+            <circle cx="46" cy="90" r="2.8" fill="#2b2623" />
+            <!-- Sombrero -->
+            <rect x="24" y="33" width="44" height="6" rx="3" fill="#2f3234" />
+            <rect x="31" y="13" width="30" height="22" rx="4" fill="#2f3234" />
+            <rect x="31" y="29" width="30" height="5" fill="#c62229" />
+          </svg>
+        </div>
+      </header>
+
+      <!-- CARTA CON MARCO DE CINTA SATINADA -->
+      <section class="letter-section reveal" aria-label="Carta de Navidad">
+        <div class="letter-frame">
+          <div class="letter-garland letter-garland-top" aria-hidden="true">
+            <span class="garland-leaf leaf-left"></span>
+            <span class="garland-berry berry-one"></span>
+            <span class="garland-berry berry-two"></span>
+            <span class="garland-leaf leaf-right"></span>
+          </div>
+          <div class="letter-garland letter-garland-bottom" aria-hidden="true">
+            <span class="garland-leaf leaf-left"></span>
+            <span class="garland-berry berry-one"></span>
+            <span class="garland-berry berry-two"></span>
+            <span class="garland-leaf leaf-right"></span>
+          </div>
+          <!-- Adornos de las esquinas y bordes de la carta -->
+          <svg
+            class="card-prop prop-holly"
+            viewBox="0 0 110 110"
+            aria-hidden="true"
+          >
             <defs>
-              <linearGradient id="giftRed" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#e3343b" />
-                <stop offset="100%" stop-color="#8b1218" />
+              <linearGradient
+                id="hollyLeaf"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
+                <stop offset="0%" stop-color="#3c8a50" />
+                <stop offset="100%" stop-color="#1b4d2a" />
               </linearGradient>
             </defs>
-            <path d="M38,24 C26,10 12,16 18,26 C22,32 32,29 38,26 Z" fill="#f2d59b" />
-            <path d="M38,24 C50,10 64,16 58,26 C54,32 44,29 38,26 Z" fill="#e0bc79" />
-            <rect x="8" y="24" width="60" height="12" rx="4" fill="url(#giftRed)" />
-            <rect x="13" y="34" width="50" height="36" rx="5" fill="url(#giftRed)" />
-            <rect x="33" y="24" width="10" height="46" fill="#f7e6c4" />
-            <rect x="8" y="27" width="60" height="7" fill="#f7e6c4" />
+            <path
+              d="M52,58 C34,26 12,18 14,34 C16,44 28,44 24,52 C14,56 14,68 28,68 C38,68 44,64 52,58 Z"
+              fill="url(#hollyLeaf)"
+              stroke="#143b20"
+              stroke-width="2"
+            />
+            <path
+              d="M58,56 C78,26 100,26 96,42 C92,52 80,50 84,58 C92,64 88,76 74,72 C64,70 60,64 58,56 Z"
+              fill="#2c6e3f"
+              stroke="#143b20"
+              stroke-width="2"
+            />
+            <circle cx="54" cy="58" r="8" fill="#e63946" />
+            <circle cx="43" cy="66" r="7" fill="#b51724" />
+            <circle cx="65" cy="66" r="7" fill="#c92222" />
+            <circle cx="51" cy="55" r="2.3" fill="#ffd6d6" opacity="0.7" />
           </svg>
-        </div>
 
-        <!-- Estrella colgante -->
-        <div class="hanger delay-1">
-          <span class="cord"></span>
-          <svg class="svg-star" viewBox="0 0 64 64">
-            <path d="M32,4 L39,22 L59,24 L44,37 L49,57 L32,46 L15,57 L20,37 L5,24 L25,22 Z" fill="#f4c442" stroke="#c88d14" stroke-width="2" />
-            <circle cx="32" cy="31" r="4" fill="#fff4bd" opacity="0.7" />
+          <svg
+            class="card-prop prop-stocking"
+            viewBox="0 0 120 140"
+            aria-hidden="true"
+          >
+            <defs>
+              <radialGradient id="sockGrad" cx="35%" cy="25%" r="80%">
+                <stop offset="0%" stop-color="#ff5c5c" />
+                <stop offset="55%" stop-color="#c41e24" />
+                <stop offset="100%" stop-color="#750d12" />
+              </radialGradient>
+            </defs>
+            <path
+              d="M48,28 L94,28 L84,88 C80,108 62,126 36,124 C18,122 14,102 28,90 C38,82 48,78 50,64 Z"
+              fill="url(#sockGrad)"
+              stroke="#5c090d"
+              stroke-width="2.5"
+            />
+            <rect
+              x="42"
+              y="14"
+              width="60"
+              height="22"
+              rx="9"
+              fill="#2e7342"
+              stroke="#194225"
+              stroke-width="2.5"
+            />
+            <rect
+              x="45"
+              y="18"
+              width="54"
+              height="5"
+              rx="2"
+              fill="#f7e6c4"
+              opacity="0.45"
+            />
+            <path d="M66,54 L76,64 L66,74 L56,64 Z" fill="#f6c445" />
+            <circle cx="66" cy="64" r="4" fill="#c41e24" />
+            <circle cx="32" cy="105" r="10" fill="#fff3e0" opacity="0.18" />
           </svg>
-        </div>
 
-        <!-- Árbol colgante -->
-        <div class="hanger delay-2">
-          <span class="cord"></span>
-          <svg class="svg-tree-hang" viewBox="0 0 68 78">
-            <polygon points="34,6 12,38 56,38" fill="#2f7443" />
-            <polygon points="34,20 9,54 59,54" fill="#255f36" />
-            <polygon points="34,34 6,66 62,66" fill="#1d4d2c" />
-            <rect x="28" y="66" width="12" height="10" rx="2" fill="#6d4327" />
-            <circle cx="24" cy="48" r="3" fill="#e63946" />
-            <circle cx="43" cy="56" r="3" fill="#f7d060" />
-            <circle cx="32" cy="28" r="2.5" fill="#fff3b0" />
+          <svg
+            class="card-prop prop-cane"
+            viewBox="0 0 76 136"
+            aria-hidden="true"
+          >
+            <defs>
+              <pattern
+                id="caneStripes"
+                width="16"
+                height="16"
+                patternUnits="userSpaceOnUse"
+                patternTransform="rotate(35)"
+              >
+                <rect width="8" height="16" fill="#d62828" />
+                <rect x="8" width="8" height="16" fill="#fffaf0" />
+              </pattern>
+            </defs>
+            <path
+              d="M28,124 L28,46 C28,18 62,18 62,44"
+              fill="none"
+              stroke="url(#caneStripes)"
+              stroke-width="15"
+              stroke-linecap="round"
+            />
+            <path
+              d="M28,124 L28,46 C28,18 62,18 62,44"
+              fill="none"
+              stroke="rgba(0,0,0,0.12)"
+              stroke-width="15"
+              stroke-linecap="round"
+              opacity="0.35"
+            />
           </svg>
-        </div>
 
-        <!-- Estrella colgante -->
-        <div class="hanger delay-1">
-          <span class="cord"></span>
-          <svg class="svg-star" viewBox="0 0 64 64">
-            <path d="M32,4 L39,22 L59,24 L44,37 L49,57 L32,46 L15,57 L20,37 L5,24 L25,22 Z" fill="#f4c442" stroke="#c88d14" stroke-width="2" />
-            <circle cx="32" cy="31" r="4" fill="#fff4bd" opacity="0.7" />
+          <svg
+            class="card-prop prop-sparkle-r"
+            viewBox="0 0 40 40"
+            aria-hidden="true"
+          >
+            <path
+              d="M20,2 L24.5,15.5 L38,20 L24.5,24.5 L20,38 L15.5,24.5 L2,20 L15.5,15.5 Z"
+              fill="#f4c442"
+            />
           </svg>
-        </div>
 
-        <!-- Regalo colgante -->
-        <div class="hanger">
-          <span class="cord"></span>
-          <svg class="svg-gift" viewBox="0 0 76 74">
-            <path d="M38,24 C26,10 12,16 18,26 C22,32 32,29 38,26 Z" fill="#f2d59b" />
-            <path d="M38,24 C50,10 64,16 58,26 C54,32 44,29 38,26 Z" fill="#e0bc79" />
-            <rect x="8" y="24" width="60" height="12" rx="4" fill="url(#giftRed)" />
-            <rect x="13" y="34" width="50" height="36" rx="5" fill="url(#giftRed)" />
-            <rect x="33" y="24" width="10" height="46" fill="#f7e6c4" />
-            <rect x="8" y="27" width="60" height="7" fill="#f7e6c4" />
+          <svg
+            class="card-prop prop-sparkle-l"
+            viewBox="0 0 40 40"
+            aria-hidden="true"
+          >
+            <path
+              d="M20,2 L24.5,15.5 L38,20 L24.5,24.5 L20,38 L15.5,24.5 L2,20 L15.5,15.5 Z"
+              fill="#f4c442"
+            />
           </svg>
-        </div>
-      </div>
 
+          <svg
+            class="card-prop prop-bow"
+            viewBox="0 0 300 175"
+            aria-hidden="true"
+          >
+            <defs>
+              <radialGradient id="bowSatin" cx="35%" cy="28%" r="75%">
+                <stop offset="0%" stop-color="#ff6666" />
+                <stop offset="45%" stop-color="#cf2128" />
+                <stop offset="100%" stop-color="#6e0b10" />
+              </radialGradient>
+            </defs>
+            <path d="M136,96 L72,164 L106,166 L150,114 Z" fill="#99141a" />
+            <path d="M164,96 L228,164 L194,166 L150,114 Z" fill="#99141a" />
+            <path
+              d="M142,88 C86,20 20,42 36,102 C50,152 108,136 142,106 Z"
+              fill="url(#bowSatin)"
+            />
+            <path
+              d="M158,88 C214,20 280,42 264,102 C250,152 192,136 158,106 Z"
+              fill="url(#bowSatin)"
+            />
+            <rect
+              x="132"
+              y="76"
+              width="36"
+              height="40"
+              rx="11"
+              fill="url(#bowSatin)"
+            />
+            <path
+              d="M146,96 C110,70 78,80 82,100 C98,112 126,110 146,102 Z"
+              fill="#2d6e3e"
+            />
+            <path
+              d="M154,96 C190,70 222,80 218,100 C202,112 174,110 154,102 Z"
+              fill="#235830"
+            />
+            <circle cx="92" cy="110" r="6.5" fill="#e63946" />
+            <circle cx="78" cy="122" r="5.5" fill="#b51724" />
+            <circle cx="208" cy="110" r="6.5" fill="#e63946" />
+            <circle cx="222" cy="122" r="5.5" fill="#b51724" />
+            <path
+              d="M150,58 L160,84 L186,90 L160,98 L150,124 L140,98 L114,90 L140,84 Z"
+              fill="#ef233c"
+            />
+            <circle cx="150" cy="91" r="8.5" fill="#f6c445" />
+          </svg>
 
-      <h1 class="intro-title">Feliz Navidad</h1>
-      <p class="intro-subtitle">Para ti, con cariño</p>
+          <article class="letter-paper">
+            <h2
+              class="salutation"
+              id="editable-salutation"
+              contenteditable="false"
+            >
+              Emy
+            </h2>
 
-      <div class="music-player" role="region" aria-label="Reproductor de música de Navidad">
-        <button class="play-btn" id="play-btn" type="button" aria-label="Reproducir o pausar música" aria-pressed="false">
-          <span id="play-icon">▶</span>
-        </button>
+            <div class="letter-body" id="editable-body" contenteditable="false">
+              <p>Oye, solo pasaba a recordarte algo...</p>
 
-        <div class="player-info">
-          <div class="track-title">Música de Navidad</div>
-          <div class="progress-track" id="progress-track" role="slider" tabindex="0" aria-label="Progreso de la música" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0">
-            <div class="progress-fill" id="progress-fill"></div>
-            <span class="progress-thumb" id="progress-thumb"></span>
-          </div>
-        </div>
+              <p>
+                Tenerte en mi vida es uno de los regalos más bonitos que me ha
+                dado la vida.
+              </p>
 
-        <div class="player-meta">
-          <span class="time-label" id="time-label">0:00</span>
-          <div class="equalizer" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </div>
-        </div>
-      </div>
+              <p>
+                Gracias por estar. Por estar en las risas, en las tonterías, en
+                los momentos increíbles... pero sobre todo, por quedarte cuando
+                las cosas no iban bien, cuando más te necesitaba y no sabía ni
+                cómo pedir ayuda.
+              </p>
 
-            <div class="scene-strip" aria-hidden="true">
-        <!-- Pino lateral -->
-        <svg class="svg-pine" viewBox="0 0 96 116">
-          <polygon points="48,8 18,48 78,48" fill="#317846" />
-          <polygon points="48,28 12,72 84,72" fill="#266238" />
-          <polygon points="48,50 8,94 88,94" fill="#1d4f2d" />
-          <rect x="40" y="94" width="16" height="18" rx="3" fill="#6d4327" />
-          <circle cx="34" cy="64" r="4" fill="#d92b34" />
-          <circle cx="62" cy="78" r="4" fill="#f4c442" />
-          <circle cx="44" cy="40" r="3.5" fill="#fff2b2" />
-        </svg>
+              <p>
+                Has sido mi apoyo, mi confidente, mi refugio. La persona con la
+                que puedo ser yo sin miedo, la que me escucha sin juzgarme, me
+                aconseja con el corazón y me hace reír hasta cuando siento que
+                no puedo más.
+              </p>
 
-        <span class="sparkle-star">✦</span>
-        <span class="sparkle-star s2">✦</span>
+              <p>
+                Nuestra amistad es de lo más valioso que tengo, de verdad. Cada
+                momento contigo, bueno o difícil, nos hizo más fuertes y más
+                especiales. Te quiero demasiado y agradezco cada instante, cada
+                conversación, cada locura vivida a tu lado.
+              </p>
 
-        <!-- Muñeco de nieve ilustrado -->
-        <svg class="svg-snowman" viewBox="0 0 92 122">
-          <ellipse cx="46" cy="112" rx="28" ry="7" fill="rgba(55,75,62,0.22)" />
-          <circle cx="46" cy="86" r="25" fill="#fffdf8" stroke="#d5dfe2" stroke-width="2" />
-          <circle cx="46" cy="50" r="18" fill="#fffdf8" stroke="#d5dfe2" stroke-width="2" />
-          <!-- Bufanda roja -->
-          <path d="M29,63 Q46,72 63,63 L65,73 Q46,81 27,73 Z" fill="#c62229" />
-          <path d="M55,70 L64,94 L53,96 L48,74 Z" fill="#a6181e" />
-          <!-- Ojos, nariz y sonrisa -->
-          <circle cx="40" cy="47" r="2.6" fill="#2b2623" />
-          <circle cx="52" cy="47" r="2.6" fill="#2b2623" />
-          <polygon points="46,49 58,53 46,56" fill="#eb7a28" />
-          <path d="M40,57 Q46,61 52,57" fill="none" stroke="#2b2623" stroke-width="2" stroke-linecap="round" />
-          <!-- Botones -->
-          <circle cx="46" cy="79" r="2.8" fill="#2b2623" />
-          <circle cx="46" cy="90" r="2.8" fill="#2b2623" />
-          <!-- Sombrero -->
-          <rect x="24" y="33" width="44" height="6" rx="3" fill="#2f3234" />
-          <rect x="31" y="13" width="30" height="22" rx="4" fill="#2f3234" />
-          <rect x="31" y="29" width="30" height="5" fill="#c62229" />
-        </svg>
-      </div>
+              <p>
+                Me alegra saber que puedo contar contigo, y quiero que nunca lo
+                dudes: tú siempre, siempre puedes contar conmigo. Para lo que
+                sea, cuando sea.
+              </p>
 
-    </header>
+              <p>
+                Espero que nuestra amistad dure muchísimo, toda la vida si se
+                puede. Y si algún día la vida nos lleva por caminos diferentes,
+                que nunca se nos olvide todo lo que vivimos juntos. Porque
+                personas como tú no se encuentran dos veces.
+              </p>
+            </div>
 
-    <!-- CARTA CON MARCO DE CINTA SATINADA -->
-    <section class="letter-section reveal" aria-label="Carta de Navidad">
-      <div class="letter-frame">
-        <div class="letter-garland letter-garland-top" aria-hidden="true">
-          <span class="garland-leaf leaf-left"></span>
-          <span class="garland-berry berry-one"></span>
-          <span class="garland-berry berry-two"></span>
-          <span class="garland-leaf leaf-right"></span>
-        </div>
-        <div class="letter-garland letter-garland-bottom" aria-hidden="true">
-          <span class="garland-leaf leaf-left"></span>
-          <span class="garland-berry berry-one"></span>
-          <span class="garland-berry berry-two"></span>
-          <span class="garland-leaf leaf-right"></span>
-        </div>
-        <!-- Adornos de las esquinas y bordes de la carta -->
-        <svg class="card-prop prop-holly" viewBox="0 0 110 110" aria-hidden="true">
-          <defs>
-            <linearGradient id="hollyLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#3c8a50" />
-              <stop offset="100%" stop-color="#1b4d2a" />
-            </linearGradient>
-          </defs>
-          <path d="M52,58 C34,26 12,18 14,34 C16,44 28,44 24,52 C14,56 14,68 28,68 C38,68 44,64 52,58 Z" fill="url(#hollyLeaf)" stroke="#143b20" stroke-width="2" />
-          <path d="M58,56 C78,26 100,26 96,42 C92,52 80,50 84,58 C92,64 88,76 74,72 C64,70 60,64 58,56 Z" fill="#2c6e3f" stroke="#143b20" stroke-width="2" />
-          <circle cx="54" cy="58" r="8" fill="#e63946" />
-          <circle cx="43" cy="66" r="7" fill="#b51724" />
-          <circle cx="65" cy="66" r="7" fill="#c92222" />
-          <circle cx="51" cy="55" r="2.3" fill="#ffd6d6" opacity="0.7" />
-        </svg>
-
-        <svg class="card-prop prop-stocking" viewBox="0 0 120 140" aria-hidden="true">
-          <defs>
-            <radialGradient id="sockGrad" cx="35%" cy="25%" r="80%">
-              <stop offset="0%" stop-color="#ff5c5c" />
-              <stop offset="55%" stop-color="#c41e24" />
-              <stop offset="100%" stop-color="#750d12" />
-            </radialGradient>
-          </defs>
-          <path d="M48,28 L94,28 L84,88 C80,108 62,126 36,124 C18,122 14,102 28,90 C38,82 48,78 50,64 Z" fill="url(#sockGrad)" stroke="#5c090d" stroke-width="2.5" />
-          <rect x="42" y="14" width="60" height="22" rx="9" fill="#2e7342" stroke="#194225" stroke-width="2.5" />
-          <rect x="45" y="18" width="54" height="5" rx="2" fill="#f7e6c4" opacity="0.45" />
-          <path d="M66,54 L76,64 L66,74 L56,64 Z" fill="#f6c445" />
-          <circle cx="66" cy="64" r="4" fill="#c41e24" />
-          <circle cx="32" cy="105" r="10" fill="#fff3e0" opacity="0.18" />
-        </svg>
-
-        <svg class="card-prop prop-cane" viewBox="0 0 76 136" aria-hidden="true">
-          <defs>
-            <pattern id="caneStripes" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
-              <rect width="8" height="16" fill="#d62828" />
-              <rect x="8" width="8" height="16" fill="#fffaf0" />
-            </pattern>
-          </defs>
-          <path d="M28,124 L28,46 C28,18 62,18 62,44" fill="none" stroke="url(#caneStripes)" stroke-width="15" stroke-linecap="round" />
-          <path d="M28,124 L28,46 C28,18 62,18 62,44" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="15" stroke-linecap="round" opacity="0.35" />
-        </svg>
-
-        <svg class="card-prop prop-sparkle-r" viewBox="0 0 40 40" aria-hidden="true">
-          <path d="M20,2 L24.5,15.5 L38,20 L24.5,24.5 L20,38 L15.5,24.5 L2,20 L15.5,15.5 Z" fill="#f4c442" />
-        </svg>
-
-        <svg class="card-prop prop-sparkle-l" viewBox="0 0 40 40" aria-hidden="true">
-          <path d="M20,2 L24.5,15.5 L38,20 L24.5,24.5 L20,38 L15.5,24.5 L2,20 L15.5,15.5 Z" fill="#f4c442" />
-        </svg>
-
-        <svg class="card-prop prop-bow" viewBox="0 0 300 175" aria-hidden="true">
-          <defs>
-            <radialGradient id="bowSatin" cx="35%" cy="28%" r="75%">
-              <stop offset="0%" stop-color="#ff6666" />
-              <stop offset="45%" stop-color="#cf2128" />
-              <stop offset="100%" stop-color="#6e0b10" />
-            </radialGradient>
-          </defs>
-          <path d="M136,96 L72,164 L106,166 L150,114 Z" fill="#99141a" />
-          <path d="M164,96 L228,164 L194,166 L150,114 Z" fill="#99141a" />
-          <path d="M142,88 C86,20 20,42 36,102 C50,152 108,136 142,106 Z" fill="url(#bowSatin)" />
-          <path d="M158,88 C214,20 280,42 264,102 C250,152 192,136 158,106 Z" fill="url(#bowSatin)" />
-          <rect x="132" y="76" width="36" height="40" rx="11" fill="url(#bowSatin)" />
-          <path d="M146,96 C110,70 78,80 82,100 C98,112 126,110 146,102 Z" fill="#2d6e3e" />
-          <path d="M154,96 C190,70 222,80 218,100 C202,112 174,110 154,102 Z" fill="#235830" />
-          <circle cx="92" cy="110" r="6.5" fill="#e63946" />
-          <circle cx="78" cy="122" r="5.5" fill="#b51724" />
-          <circle cx="208" cy="110" r="6.5" fill="#e63946" />
-          <circle cx="222" cy="122" r="5.5" fill="#b51724" />
-          <path d="M150,58 L160,84 L186,90 L160,98 L150,124 L140,98 L114,90 L140,84 Z" fill="#ef233c" />
-          <circle cx="150" cy="91" r="8.5" fill="#f6c445" />
-        </svg>
-
-
-        <article class="letter-paper">
-          <h2 class="salutation" id="editable-salutation" contenteditable="false">Mi amor,</h2>
-
-          <div class="letter-body" id="editable-body" contenteditable="false">
-            <p>
-              Este año quise mandarte algo más que un mensaje. Escribí esta carta
-              pensando en todo lo bueno que pasó contigo, y en lo mucho que me
-              alegra tenerte cerca, incluso desde lejos.
+            <p
+              class="signature"
+              id="editable-signature"
+              contenteditable="false"
+            >
+              Con todo mi cariño
             </p>
-            <p>
-              Gracias por las risas, por las llamadas largas y por estar siempre.
-              Ojalá esta Navidad te alcance el tiempo para descansar, comer rico y
-              abrazar a quienes quieres.
-            </p>
-            <p>
-              Te deseo un año nuevo lleno de salud y de momentos que valga la
-              pena guardar.
-            </p>
-          </div>
+          </article>
+        </div>
+      </section>
+    </main>
 
-          <p class="signature" id="editable-signature" contenteditable="false">Con todo mi cariño</p>
-        </article>
-      </div>
-    </section>
-  </main>
+    <div class="controls" id="controls" hidden>
+      <button id="toggle-snow" type="button" aria-pressed="true">
+        ❄️ Nieve
+      </button>
+    </div>
 
-  <div class="controls" id="controls" hidden>
-    <button id="toggle-snow" type="button" aria-pressed="true">❄️ Nieve</button>
-  </div>
-
-  <script src="script.js"></script>
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>
